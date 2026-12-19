@@ -72,14 +72,14 @@ def labels(x, *p):
     return m.argmax(1) if isinstance(m, np.ndarray) else m.labels_
 
 
-def metrics(x, y):
+def metrics(x, y, k):
     a = silhouette_samples(x, y)
     return dict(
         sil=a.mean(),
         db=davies_bouldin_score(x, y),
         ch=calinski_harabasz_score(x, y),
         neg=(a < 0).mean(),
-        small=np.bincount(y).min() / len(y),
+        small=np.bincount(y, minlength=k).min() / len(y),
     )
 
 
@@ -108,7 +108,7 @@ def study(name, cases):
             model=method,
             k=k,
             param=arg,
-            **metrics(x, y),
+            **metrics(x, y, k),
             stable=np.mean(scores),
             sd=np.std(scores),
             vs4=ari(base, y),
@@ -185,7 +185,7 @@ df.groupby("label").agg(
 rows = []
 for k in range(2, 9):
     y = labels(X, "KM", k, 10)
-    rows.append(dict(k=k, **metrics(X, y), vs4=ari(y, base)))
+    rows.append(dict(k=k, **metrics(X, y, k), vs4=ari(y, base)))
 save(pd.DataFrame(rows), "sweep")
 rows = []
 for size in [0.25, 0.5, 0.75, 1.0]:
@@ -224,7 +224,7 @@ for method in ["KM", "BK"]:
                         fold=h,
                         seconds=dur,
                         seedARI=ari(y, alt),
-                        **metrics(xv, y)
+                        **metrics(xv, y, k)
                     )
                 )
 fd = pd.DataFrame(folds)

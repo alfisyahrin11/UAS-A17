@@ -41,14 +41,15 @@ def done(n):
 d = read("customers")
 f, x = fig()
 v = d.M.sort_values().cumsum() / d.M.sum() * 100
-x.plot(np.linspace(0, 100, len(v)), v, color=a, lw=3)
+x.plot(np.linspace(0, 100, len(v)+1), np.r_[0,v], color=a, lw=3)
 x.plot([0, 100], [0, 100], ls="--", color="#B9C5D1")
 x.set(
     xlabel="Pelanggan kumulatif, urut dari nilai terendah (%)",
     ylabel="Nilai belanja (%)",
 )
-x.scatter(80, 22.8, color=b)
-x.text(38, 19, "80% pelanggan menyumbang 22,8%")
+share80 = np.interp(80,np.linspace(0,100,len(v)+1),np.r_[0,v])
+x.scatter(80,share80,color=b)
+x.text(38,19,f"80% pelanggan menyumbang {share80:.1f}%".replace(".",","))
 done("lorenz")
 f, x = fig()
 m = read("M3")

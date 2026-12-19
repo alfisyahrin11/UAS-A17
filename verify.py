@@ -21,4 +21,24 @@ b = joblib.load("outputs/model.joblib")
 assert (
     pd.Series(b["pipeline"].predict(d[b["features"]])).map(b["remap"]) == d.segment
 ).all()
-print("A17 lulus pemeriksaan data, eksperimen, model dan segmen.")
+
+
+g = read('grid')
+f = read('folds')
+a = read('stability_final').groupby('test').ari.mean()
+assert np.allclose(a.loc[['sample','fold']], [0.950384,0.961134],atol=1e-6)
+assert np.allclose(read('final').db,[0.939132417,0.929578216])
+assert read('final').negative.tolist()==[76,29]
+assert np.isclose(read('temporal').ari.iloc[0],0.105500638)
+assert len(read('alternatif'))==13 and read('posterior').n.sum()==4681
+assert read('profil_k').groupby('k').n.sum().to_dict()=={3:4681,4:4681,5:4681}
+keys=['model','k','n_init']
+assert f.groupby(keys).fold.nunique().eq(5).all()
+assert np.allclose(f.groupby(keys).sil.mean(),g.set_index(keys).sort_index().sil)
+valid=g[g.eligible]
+top=valid[valid.sil>=valid.sil.max()-.001].sort_values('ari').iloc[-1]
+assert (top.model,top.k,top.n_init)==('KM',4,20)
+km=b['pipeline'].steps[-1][1]
+assert (km.n_clusters,km.n_init,km.random_state)==(4,20,42)
+assert np.isclose(read('stress').query("fraction==1 and sigma==0.25").ari.mean(),0.936451429)
+print("A17 lulus. Validasi konfigurasi, stabilitas, DB, grid dan analisis tambahan lulus.")

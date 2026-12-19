@@ -55,6 +55,7 @@ python -m pip install -r requirements.txt
 python prepare.py
 python experiment.py
 python stability.py
+python tambahan.py
 python plots.py
 python verify.py
 ```
@@ -69,7 +70,7 @@ prepare.py membaca online_retail_II.xlsx atau mengunduh salinan Kaggle. Jika und
 - M5. diagnosis.csv, segments5.csv, stress.csv dan sweep.csv. Nomor mentah 0, 1, 2, 3 berturut-turut berarti pasif, bernilai tinggi, aktif sesekali, berisiko. confidence adalah derajat keanggotaan maksimum FCM. Jangan menyamakannya dengan probabilitas churn.
 - M6. folds.csv memuat 180 baris, grid.csv memuat 36 kombinasi terurut berdasarkan kelayakan dan Silhouette. SD validasi memakai simpangan baku sampel. choice.csv mencatat hasil setelah menerapkan toleransi 0,001. Waktu fit dalam detik bergantung mesin.
 - M7. model.joblib berisi pipeline, urutan fitur dan remap. members.csv memuat label tiap pelanggan serta Silhouette dalam split masing-masing. profile.csv, eta.csv dan final.csv merangkum hasil. temporal.csv, period.csv dan transition.csv merupakan pengujian terpisah. Pelanggan yang tidak berbelanja di salah satu periode tidak masuk matriks transisi. Grafik PNG dapat diregenerasi dengan plots.py.
-- Laporan individual memakai kutipan halaman bernomor sesuai laporan induk untuk pelacakan. Setiap PDF dapat dibaca terpisah. Laporan dan narasi berisi angka dari eksekusi yang disertakan, tidak berubah otomatis ketika dataset berganti.
+- Laporan individual memakai kutipan halaman dengan nomor lokal dan rujukan ke laporan induk untuk pelacakan. Setiap PDF dapat dibaca terpisah. Laporan dan narasi berisi angka dari eksekusi yang disertakan, tidak berubah otomatis ketika dataset berganti.
 
 ## Contoh pemberian segmen
 Gunakan hanya berkas model yang tepercaya dengan versi pustaka yang sama.
@@ -80,10 +81,18 @@ df = pd.DataFrame([{"R":20,"F":12,"M":4500.0}])
 label = bundle["pipeline"].predict(df[bundle["features"]])[0]
 print(bundle["remap"][label])
 ```
-Repositori memuat NIM dan ID pelanggan. Batasi akses pada tim serta penilai. Repository M1 belum diubah oleh paket ini.
+Repositori memuat NIM dan ID pelanggan. Periksa visibilitas sebelum membagikan data. Repository M1 belum diubah oleh paket ini.
 
 ## Presentasi dan diskusi
 
-[Slide A17](https://chatgpt.com/space/page_10ee870c3b008191b3998722aeee60cc)
+[Slide PDF](laporan/Presentasi_A17.pdf)
 
 Mulai dari tujuan bisnis dan unit pelanggan. Tunjukkan perubahan jumlah baris setelah pembersihan lalu jelaskan mengapa RFM dipertahankan. Bandingkan metode memakai data latih. Jelaskan mengapa dua segmen terlalu umum untuk tindakan bisnis dan mengapa 20 inisialisasi dipilih meski satu inisialisasi unggul tipis dalam Silhouette. Sebutkan bahwa toleransi 0,001 diputuskan setelah melihat validasi. Akhiri dengan perbedaan antara kestabilan terhadap sampel dan perubahan perilaku antarperiode, lalu usulkan uji kampanye dengan kelompok kontrol.
+
+## Lampiran evaluasi lanjutan
+
+[Ringkasan model](MODEL_CARD.md) · [Alternatif](outputs/alternatif.csv) · [Profil K](outputs/profil_k.csv) · [Posterior GMM](outputs/posterior.csv)
+
+Jalankan tambahan.py setelah experiment.py untuk mengulang eksplorasi latih. Tiga belas alternatif ini terpisah dari 36 konfigurasi dengan validasi silang. Gunakan grid.csv sebagai sumber waktu referensi Tabel 13. Eksekusi baru menimpa durasi sesuai mesin yang digunakan. Untuk R dan T, waktu acuan tepat satu hari sesudah transaksi penjualan sah terakhir, 10 Desember 2011 pukul 12.50. Selisih dihitung dalam hari penuh.
+
+Kode dan laporan UAS disimpan terpisah dari repositori kelompok UTS. Jika diintegrasikan ke M1, pertahankan berkas lama dan letakkan folder ini di bawah UAS-A17/. Jalankan perintah dari folder tersebut.
