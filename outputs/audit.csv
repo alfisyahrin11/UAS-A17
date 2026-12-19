@@ -1,0 +1,6 @@
+langkah,baris,dibuang
+Data mentah,1067371,0
+Hapus duplikat persis,1033036,34335
+Hapus CustomerID/tanggal/qty/price kosong,797885,235151
+Hapus StockCode non-produk,794225,3660
+Sisa transaksi penjualan sah,776579,17646
