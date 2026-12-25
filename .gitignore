@@ -1,9 +1,8 @@
 __pycache__/
 *.py[cod]
-.env
 .venv/
 .ipynb_checkpoints/
-online_retail_II.xlsx
-retail.zip
+data/raw/*.xlsx
+data/raw/*.zip
 .DS_Store
-Thumbs.db
+.env

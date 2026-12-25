@@ -1,0 +1,25 @@
+{
+  "model": "KMeans",
+  "features": [
+    "R",
+    "F",
+    "M"
+  ],
+  "transform": [
+    "log1p",
+    "StandardScaler"
+  ],
+  "n_clusters": 4,
+  "n_init": 20,
+  "random_state": 42,
+  "init": "k-means++",
+  "fit_customers": 4681,
+  "labels": [
+    "Bernilai tinggi",
+    "Berisiko",
+    "Aktif sesekali",
+    "Pasif"
+  ],
+  "artifact": "final_model/model.joblib",
+  "mapping": "remap"
+}

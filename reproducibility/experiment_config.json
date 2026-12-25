@@ -1,0 +1,73 @@
+{
+  "source_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "test_size": 0.2,
+  "seed": 42,
+  "baseline": {
+    "k": 3,
+    "n_init": 10
+  },
+  "features": [
+    "RFM",
+    "RFMUTQ",
+    "RM",
+    "RMUTQ",
+    "RFMUBV"
+  ],
+  "fcm_m": [
+    1.6,
+    2
+  ],
+  "stress": {
+    "fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "sigma": [
+      0,
+      0.1,
+      0.25
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "tuning": {
+    "models": [
+      "KM",
+      "BK"
+    ],
+    "k": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "n_init": [
+      1,
+      10,
+      20
+    ],
+    "folds": 5,
+    "seeds": [
+      42,
+      43
+    ],
+    "min_ari": 0.8,
+    "min_fraction": 0.01,
+    "silhouette_tolerance_posthoc": 0.001
+  },
+  "temporal_cutoff": "2010-12-01"
+}
